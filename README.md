@@ -5,7 +5,7 @@
 
 **I like the layer underneath:** which instructions run, who owns the memory, where the time goes.
 
-I'm Daniele, a systems and backend developer in Italy. I port software to platforms it wasn't written for, write compilers and renderers, and build backends that have to keep running.
+I'm Daniele, a systems and backend developer in Italy. I port software to platforms it wasn't written for, write compilers and renderers, and build backends that have to keep running. The method is always the same: understand the problem, build a correct version, measure it, then improve it.
 
 ## snx-rs: a VPN client, ported to macOS
 
@@ -51,23 +51,20 @@ Every change has to show up in a reproducible bench. One example is the lighting
   <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/denoiser-light.svg" alt="A 16 by 8 thread group with a 5 by 5 stencil needs a 20 by 12 input footprint. Loading it once into threadgroup memory replaces 3,200 fetches with 240." width="100%" />
 </picture>
 
-## Smaller projects
+## LENIA-3D: artificial life, in three dimensions
 
-- **[LENIA-3D](https://github.com/yabanana/LENIA-3D):** continuous cellular automata in 2D and 3D. FFT convolution, OpenMP, marching-cubes isosurfaces, and an automatic search that classifies what each set of parameters grows into.
+[LENIA-3D](https://github.com/yabanana/LENIA-3D) is my C++17 engine for Lenia, a continuous cellular automaton where each cell reacts to a whole neighbourhood instead of its eight neighbours. In 3D that neighbourhood is a thick shell of cells, so the engine computes it in frequency space with FFTW and OpenMP.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/lenia-dark.svg" />
+  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/lenia-light.svg" alt="One Lenia step: FFT of the field, multiply by each kernel in frequency space, inverse FFT, growth function, clip. The cost does not depend on the kernel radius." width="100%" />
+</picture>
+
+## Also
+
 - **[Fildem](https://github.com/yabanana/Fildem):** my rewrite of the GNOME global menu for GNOME 48+. C/GObject core, session daemon, versioned D-Bus contracts, Shell extension, GTK4 HUD.
 - **[ParallelWatorCA](https://github.com/yabanana/ParallelWatorCA):** a predator–prey cellular automaton on hybrid MPI + OpenMP.
-
-## Not on GitHub
-
-- **Sim-racing operations:** a Go/PostgreSQL backend for bookings and events, shared by independently branded web and mobile clients, with tenant isolation and background jobs.
-- **Live telemetry:** a Go desktop app and a UDP-to-WebSocket relay for concurrent race streams, with deterministic replay for tests.
-- **AI-assisted compliance** (in development): every proposed action traces back to its sources and permissions.
-
-## How I work
-
-**Understand the problem. Build a correct version. Measure it. Then improve it.**
-
-When something breaks I reduce it to a case I can reproduce, fix the cause, and run the original case again.
+- **Not on GitHub:** a Go/PostgreSQL platform that runs sim-racing venues, live race telemetry over UDP and WebSocket, and an AI-assisted compliance tool in development.
 
 ---
 
