@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="132" viewBox="0 0 840 132" role="img" aria-label="snx-rs on macOS: the menu-bar GUI talks to the root daemon over a command socket whose peer credentials are checked; the daemon carries ESP in userspace through a utun device to the Check Point gateway, using PF_ROUTE, SCDynamicStore, the Keychain and ioctl directly." font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
-<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#9198a1" stroke-width="1.1"/></pattern></defs>
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#9198a1" stroke-width="1.1"/></pattern><clipPath id="tun"><rect x="471" y="25.0" width="204" height="12"/></clipPath><style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}.req{animation:req 2.6s ease-in-out infinite alternate}@keyframes req{from{transform:translateX(0)}to{transform:translateX(150px)}}.pk{animation:pk 2.8s linear infinite}@keyframes pk{from{transform:translateX(0)}to{transform:translateX(224px)}}</style></defs>
 <rect x="1.0" y="14.0" width="122.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
 <text xml:space="preserve" x="62.0" y="35.4" font-size="12.5" fill="#e6edf3" text-anchor="middle">snx-rs-gui</text>
 <rect x="320.0" y="14.0" width="150.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="2"/>
@@ -10,7 +10,9 @@
 <path d="M314 31.0l-7 -3.5v7z" fill="#e6edf3"/>
 <path d="M129 31.0l7 -3.5v7z" fill="#e6edf3"/>
 <text xml:space="preserve" x="221.5" y="24.0" font-size="11.5" fill="#e6edf3" text-anchor="middle">command socket</text>
-<rect x="471" y="25.0" width="204" height="12" fill="url(#h)"/>
+<circle class="req" cx="146" cy="31.0" r="3" fill="#e6edf3"/>
+<rect x="471" y="25.0" width="204" height="12" fill="url(#h)" opacity=".55"/>
+<g clip-path="url(#tun)"><rect class="pk" style="animation-delay:-0.0s" x="457" y="28.0" width="12" height="6" fill="#e6edf3"/><rect class="pk" style="animation-delay:-0.7s" x="457" y="28.0" width="12" height="6" fill="#e6edf3"/><rect class="pk" style="animation-delay:-1.4s" x="457" y="28.0" width="12" height="6" fill="#e6edf3"/><rect class="pk" style="animation-delay:-2.1s" x="457" y="28.0" width="12" height="6" fill="#e6edf3"/></g>
 <path d="M471 25.0H675M471 37.0H675" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
 <path d="M681 31.0l-7 -3.5v7z" fill="#e6edf3"/>
 <text xml:space="preserve" x="573.0" y="19.0" font-size="11.5" fill="#e6edf3" text-anchor="middle">utun</text>

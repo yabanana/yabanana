@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="128" viewBox="0 0 840 128" role="img" aria-label="Ahead-of-time pipeline: x86-64 ELF, instruction semantics, LLVM IR, ARM64 code plus native providers, native binary. A function whose contract is not met fails the build; there is no runtime fallback. Example: lea rax, [rdi+rsi] becomes add i64 in LLVM IR and add x0, x0, x1 on ARM64." font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#9198a1" stroke-width="1.1"/></pattern><style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}@keyframes s0{0%,3%{opacity:0}5%,18%{opacity:0.26}20%,100%{opacity:0}}.s0{animation:s0 8s linear infinite}@keyframes r0{0%,3%{opacity:0}5%,93%{opacity:1}97%,100%{opacity:0}}.r0{animation:r0 8s linear infinite}@keyframes s1{0%,18%{opacity:0}20%,33%{opacity:0.26}35%,100%{opacity:0}}.s1{animation:s1 8s linear infinite}@keyframes r1{0%,18%{opacity:0}20%,93%{opacity:1}97%,100%{opacity:0}}.r1{animation:r1 8s linear infinite}@keyframes s2{0%,33%{opacity:0}35%,48%{opacity:0.26}50%,100%{opacity:0}}.s2{animation:s2 8s linear infinite}@keyframes r2{0%,33%{opacity:0}35%,93%{opacity:1}97%,100%{opacity:0}}.r2{animation:r2 8s linear infinite}@keyframes s3{0%,48%{opacity:0}50%,63%{opacity:0.26}65%,100%{opacity:0}}.s3{animation:s3 8s linear infinite}@keyframes r3{0%,48%{opacity:0}50%,93%{opacity:1}97%,100%{opacity:0}}.r3{animation:r3 8s linear infinite}@keyframes s4{0%,63%{opacity:0}65%,78%{opacity:0.26}80%,100%{opacity:0}}.s4{animation:s4 8s linear infinite}@keyframes r4{0%,63%{opacity:0}65%,93%{opacity:1}97%,100%{opacity:0}}.r4{animation:r4 8s linear infinite}.ants{animation:ants 1s linear infinite}@keyframes ants{to{stroke-dashoffset:-14}}</style></defs>
+<rect class="s0" x="1.0" y="8.0" width="96.0" height="34.0" fill="#e6edf3" opacity="0"/>
+<rect x="1.0" y="8.0" width="96.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="49.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle">x86-64 ELF</text>
+<path d="M102 25.0H125.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M130.0 25.0l-7 -3.5v7z" fill="#e6edf3"/>
+<rect class="s1" x="134.0" y="8.0" width="176.0" height="34.0" fill="#e6edf3" opacity="0"/>
+<rect x="134.0" y="8.0" width="176.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="222.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle">instruction semantics</text>
+<path d="M315.0 25.0H338.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M343.0 25.0l-7 -3.5v7z" fill="#e6edf3"/>
+<rect class="s2" x="347.0" y="8.0" width="74.0" height="34.0" fill="#e6edf3" opacity="0"/>
+<rect x="347.0" y="8.0" width="74.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="384.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle">LLVM IR</text>
+<path d="M426.0 25.0H449.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M454.0 25.0l-7 -3.5v7z" fill="#e6edf3"/>
+<rect class="s3" x="458.0" y="8.0" width="226.0" height="34.0" fill="#e6edf3" opacity="0"/>
+<rect x="458.0" y="8.0" width="226.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="571.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle">ARM64 code + native providers</text>
+<path d="M689.0 25.0H712.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M717.0 25.0l-7 -3.5v7z" fill="#e6edf3"/>
+<rect class="s4" x="721.0" y="8.0" width="118.0" height="34.0" fill="#e6edf3" opacity="0"/>
+<rect x="721.0" y="8.0" width="118.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<text xml:space="preserve" x="780.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle" font-weight="600">native binary</text>
+<text xml:space="preserve" x="1.0" y="62.0" font-size="11.5" fill="#e6edf3" class="r0">lea rax,[rdi+rsi]</text>
+<text xml:space="preserve" x="384.0" y="62.0" font-size="11.5" fill="#e6edf3" text-anchor="middle" class="r2">%rax = add i64 %rdi, %rsi</text>
+<text xml:space="preserve" x="599.0" y="62.0" font-size="11.5" fill="#e6edf3" text-anchor="middle" class="r3">add x0, x0, x1</text>
+<text xml:space="preserve" x="721.0" y="62.0" font-size="11" fill="#9198a1" class="r4">no interpreter,</text>
+<text xml:space="preserve" x="721.0" y="76.5" font-size="11" fill="#9198a1" class="r4">no JIT, no Rosetta</text>
+<path d="M174.0 42V114H194.0" fill="none" stroke="#e6edf3" stroke-width="1.2" stroke-dasharray="4 3" class="ants"/>
+<path d="M200.0 114l-7 -3.5v7z" fill="#e6edf3"/>
+<text xml:space="preserve" x="208.0" y="118.0" font-size="11" fill="#9198a1">contract not met (input hash, ABI, memory effects): the build fails, no runtime fallback</text>
+</svg>
