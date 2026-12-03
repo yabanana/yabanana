@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="136" viewBox="0 0 840 136" role="img" aria-label="Phosphor&#x27;s denoiser: a 16 by 8 thread group with a 5 by 5 stencil needs a 20 by 12 input footprint. Instead of 128 threads fetching 25 taps each (3,200 fetches), the group loads the 240 inputs into threadgroup memory once." font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#9198a1" stroke-width="1.1"/></pattern></defs>
+<path fill-rule="evenodd" d="M1 1h200v120h-200zM21 21v80h160v-80z" fill="url(#h)" opacity=".5"/>
+<path d="M1 1v120M11 1v120M21 1v120M31 1v120M41 1v120M51 1v120M61 1v120M71 1v120M81 1v120M91 1v120M101 1v120M111 1v120M121 1v120M131 1v120M141 1v120M151 1v120M161 1v120M171 1v120M181 1v120M191 1v120M201 1v120M1 1h200M1 11h200M1 21h200M1 31h200M1 41h200M1 51h200M1 61h200M1 71h200M1 81h200M1 91h200M1 101h200M1 111h200M1 121h200" fill="none" stroke="#3d444d" stroke-width="1"/>
+<rect x="1.0" y="1.0" width="200.0" height="120.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<rect x="21.0" y="21.0" width="160.0" height="80.0" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<rect x="21" y="21" width="10" height="10" fill="#e6edf3" opacity="1"/>
+<path d="M1 1h50v50h-50z" fill="none" stroke="#e6edf3" stroke-width="1.6"/>
+<rect x="31" y="21" width="10" height="10" fill="#e6edf3" opacity="0.55"/>
+<path d="M11 1h50v50h-50z" fill="none" stroke="#e6edf3" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+<text xml:space="preserve" x="1.0" y="134.0" font-size="11" fill="#9198a1">20×12 inputs · 16×8 outputs</text>
+<text xml:space="preserve" x="232.0" y="13.0" font-size="11.5" fill="#e6edf3">5×5 denoiser stencil, one 16×8 GPU thread group. Neighbours read almost the same inputs.</text>
+<text xml:space="preserve" x="232.0" y="38.0" font-size="11.5" fill="#9198a1">before</text>
+<text xml:space="preserve" x="290.0" y="38.0" font-size="11.5" fill="#e6edf3">every thread fetches its own 25 taps</text>
+<text xml:space="preserve" x="578.9" y="38.0" font-size="11.5" fill="#e6edf3" font-weight="600">128 × 25 = 3,200 fetches</text>
+<text xml:space="preserve" x="232.0" y="55.0" font-size="11.5" fill="#9198a1">after</text>
+<text xml:space="preserve" x="290.0" y="55.0" font-size="11.5" fill="#e6edf3">the group stages its 20×12 footprint in</text>
+<text xml:space="preserve" x="578.9" y="55.0" font-size="11.5" fill="#e6edf3" font-weight="600">20 × 12 = 240 fetches</text>
+<text xml:space="preserve" x="232.0" y="72.0" font-size="11.5" fill="#9198a1"></text>
+<text xml:space="preserve" x="290.0" y="72.0" font-size="11.5" fill="#e6edf3">threadgroup memory once, then filters</text>
+<text xml:space="preserve" x="578.9" y="72.0" font-size="11.5" fill="#9198a1"></text>
+<text xml:space="preserve" x="232.0" y="95.0" font-size="11.5" fill="#9198a1">check</text>
+<text xml:space="preserve" x="290.0" y="95.0" font-size="11.5" fill="#e6edf3">same taps, weights and rejection rules</text>
+<text xml:space="preserve" x="578.9" y="95.0" font-size="11.5" fill="#9198a1">max image error 5.34e-7</text>
+<text xml:space="preserve" x="232.0" y="112.0" font-size="11.5" fill="#9198a1">result</text>
+<text xml:space="preserve" x="290.0" y="112.0" font-size="11.5" fill="#e6edf3">GPU time per frame, for the whole patch</text>
+<text xml:space="preserve" x="578.9" y="112.0" font-size="11.5" fill="#e6edf3" font-weight="600">26–31% lower (p50)</text>
+<path d="M232 81H839" fill="none" stroke="#3d444d" stroke-width="1"/>
+</svg>

@@ -1,48 +1,54 @@
 **I like the layer underneath:** which instructions run, who owns the memory, where the time goes.
 
-I'm Daniele, a systems and backend developer in Italy. I port software to platforms it wasn't written for, write compilers and renderers, and build backend platforms that have to keep running. Mostly **C, C++, Rust and Go**.
+I'm Daniele, a systems and backend developer in Italy. I port software to platforms it wasn't written for, write compilers and renderers, and build backends that have to keep running. Mostly **C, C++, Rust and Go**.
 
-## A Linux VPN client, now on macOS
+## snx-rs: a VPN client, ported to macOS
 
-[snx-rs](https://github.com/ancwrd1/snx-rs) is an open-source client for Check Point VPNs. It ran on Linux and Windows. In July 2026 I added macOS: four pull requests, merged within a week.
+[snx-rs](https://github.com/ancwrd1/snx-rs) is an open-source Check Point VPN client for Linux and Windows. In July 2026 I added macOS: backend, hardening, GUI and packaging, merged within a week and verified against a live gateway.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/snx-rs-dark.svg" />
-  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/snx-rs-light.svg" alt="The snx-rs macOS port: menu-bar GUI, root daemon, native macOS APIs, and a utun tunnel to the Check Point gateway." width="100%" />
+  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/snx-rs-light.svg" alt="snx-rs on macOS: menu-bar GUI, command socket with peer credential checks, root daemon, and a utun tunnel carrying ESP in userspace to the Check Point gateway." width="100%" />
 </picture>
 
-macOS has no kernel IPsec, so the tunnel runs in userspace: a utun device carrying ESP over UDP or TCPT. Everything goes through native APIs instead of shelling out to external tools: `PF_ROUTE` sockets for routing, `SCDynamicStore` for split DNS, the Keychain for the password. I verified it against a live Check Point gateway.
+[#227 backend](https://github.com/ancwrd1/snx-rs/pull/227) · [#229 hardening](https://github.com/ancwrd1/snx-rs/pull/229) · [#230 GUI](https://github.com/ancwrd1/snx-rs/pull/230) · [#231 packaging](https://github.com/ancwrd1/snx-rs/pull/231)
 
-The follow-ups were the less visible part. The root daemon now checks the credentials of whoever connects to its command socket, and after a crash it cleans up the DNS keys and routes the previous run left behind. Then came the menu-bar GUI with a WebKit login view, and DMG/PKG packaging with a launchd daemon.
+## rust-lang/libc: the ioctl numbers Apple targets were missing
 
-[#227 backend](https://github.com/ancwrd1/snx-rs/pull/227) · [#229 hardening](https://github.com/ancwrd1/snx-rs/pull/229) · [#230 GUI](https://github.com/ancwrd1/snx-rs/pull/230) · [#231 packaging](https://github.com/ancwrd1/snx-rs/pull/231) · and the Apple `SIOC*` ioctl constants that were missing from the `libc` crate: [rust-lang/libc #5263](https://github.com/rust-lang/libc/pull/5263)
+The port sets up its tunnel interface with `ioctl` requests such as `SIOCAIFADDR`. The `libc` crate didn't define them for Apple targets, so I added the public set from `<sys/sockio.h>` upstream. An ioctl number is not an arbitrary ID: it packs a direction, a struct size, a group and a command into 32 bits.
 
-## x86-64 programs, compiled to ARM64 ahead of time
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/ioctl-dark.svg" />
+  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/ioctl-light.svg" alt="Bit layout of SIOCAIFADDR: direction IN, size of struct ifaliasreq (64), group 'i', command 26, giving 0x8040691a." width="100%" />
+</picture>
 
-For [AnyPS5](https://github.com/boykopovar/AnyPS5) I'm building an offline compiler that turns x86-64 ELF programs into native ARM64 ones. The output carries no x86 interpreter, no JIT and no Rosetta dependency. Whatever the compiler can't qualify is rejected: there is no silent fallback.
+That is why the PR also adds the header to `libc-test`: every constant is now compared with the value in Apple's SDK. Merged in a day as [#5263](https://github.com/rust-lang/libc/pull/5263).
+
+## AnyPS5: x86-64 programs, compiled to ARM64 ahead of time
+
+For [AnyPS5](https://github.com/boykopovar/AnyPS5) I'm building an offline compiler from x86-64 ELF to native ARM64. The rule that shapes it: every function either meets a checked contract and becomes native code, or the build fails. Nothing is translated at run time.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/aot-dark.svg" />
-  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/aot-light.svg" alt="One instruction through the compiler: x86-64 lea becomes an LLVM add, then an ARM64 add. No interpreter, JIT or Rosetta at run time." width="100%" />
+  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/aot-light.svg" alt="Pipeline: x86-64 ELF, instruction semantics, LLVM IR, ARM64 code plus native providers, native binary. A function whose contract is not met fails the build." width="100%" />
 </picture>
 
-So far it compiles the SDK's `gpu_cube` sample and a PS5 homebrew port of DOOM, and compares the rendered frames pixel for pixel against reference captures. It is experimental and not merged: the design discussion is in [#1835](https://github.com/boykopovar/AnyPS5/pull/1835), the implementation in [#5021](https://github.com/boykopovar/AnyPS5/pull/5021).
+So far it compiles the SDK's `gpu_cube` sample and a PS5 homebrew port of DOOM, and compares their frames pixel for pixel against reference captures. It is experimental and not merged: discussion in [#1835](https://github.com/boykopovar/AnyPS5/pull/1835), implementation in [#5021](https://github.com/boykopovar/AnyPS5/pull/5021). Separately, 11 smaller PRs of mine are merged there: libkernel syscalls, shader recompiler fixes, macOS unwind contexts.
 
-Separately, 11 smaller PRs of mine are merged in AnyPS5: libkernel syscalls, shader recompiler fixes, macOS unwind contexts.
+## Phosphor: a Metal 4 renderer for Apple silicon
 
-## A Metal 4 renderer for Apple silicon
+[Phosphor](https://github.com/yabanana/phosphor) is my renderer, in C++20 and Metal Shading Language: GPU-built draw lists, mesh shaders, a visibility buffer, ReSTIR lighting, ray-traced reflections, volumetric clouds. A scene with 1,024 lights takes about 8.5 ms of GPU time per frame at 720p on an M5 Max.
 
-<a href="https://github.com/yabanana/phosphor"><img align="right" width="360" src="https://raw.githubusercontent.com/yabanana/phosphor/main/docs/img/phosphor-showcase.jpg" alt="Phosphor's material grid rendered under a volumetric sky" /></a>
+Every change has to show up in a reproducible bench. One example is the lighting denoiser, where neighbouring GPU threads were fetching almost the same inputs:
 
-[Phosphor](https://github.com/yabanana/phosphor) is my renderer, written in C++20 and Metal Shading Language: GPU-driven mesh submission with a visibility buffer, ray-traced lighting and reflections, volumetric clouds.
-
-Its test scenes exist to make every rendering change measurable. Full Sponza at 1080p stays within 16.67 ms GPU p95 on an M5 Max. I measured native MetalFX too, rejected it on quality, and shipped my own denoiser.
-
-<br clear="right" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/denoiser-dark.svg" />
+  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/denoiser-light.svg" alt="A 16 by 8 thread group with a 5 by 5 stencil needs a 20 by 12 input footprint. Loading it once into threadgroup memory replaces 3,200 fetches with 240." width="100%" />
+</picture>
 
 ## Smaller projects
 
-- **[LENIA-3D](https://github.com/yabanana/LENIA-3D):** continuous cellular automata in 2D and 3D. FFT convolution, OpenMP, marching-cubes isosurfaces, and an automatic search that classifies what each set of parameters grows into. How much complexity fits in a few simple rules?
+- **[LENIA-3D](https://github.com/yabanana/LENIA-3D):** continuous cellular automata in 2D and 3D. FFT convolution, OpenMP, marching-cubes isosurfaces, and an automatic search that classifies what each set of parameters grows into.
 - **[Fildem](https://github.com/yabanana/Fildem):** my rewrite of the GNOME global menu for GNOME 48+. C/GObject core, session daemon, versioned D-Bus contracts, Shell extension, GTK4 HUD.
 - **[ParallelWatorCA](https://github.com/yabanana/ParallelWatorCA):** a predator–prey cellular automaton on hybrid MPI + OpenMP.
 
@@ -56,7 +62,7 @@ Its test scenes exist to make every rendering change measurable. Full Sponza at 
 
 **Understand the problem. Build a correct version. Measure it. Then improve it.**
 
-When performance matters I want a measurement, a hypothesis, and a comparison that says whether the change helped. When something breaks I reduce it to a case I can reproduce, fix the cause, and run the original case again.
+When something breaks I reduce it to a case I can reproduce, fix the cause, and run the original case again.
 
 ---
 

@@ -1,31 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="158" viewBox="0 0 840 158" role="img" aria-label="The snx-rs macOS port. On the Mac, the menu-bar GUI talks to the root daemon over a peer-authenticated command socket. The daemon uses PF_ROUTE, SCDynamicStore and the Keychain, and carries ESP through a utun device to the Check Point gateway.">
-<rect x="1" y="1" width="574" height="156" rx="13" fill="none" stroke="#3d444d" stroke-dasharray="2 5" stroke-linecap="round" stroke-width="1.5"/>
-<text x="16" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" fill="#9198a1" letter-spacing="1.4">ON THE MAC</text>
-<text x="824" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" fill="#9198a1" text-anchor="end" letter-spacing="1.4">THE NETWORK</text>
-<rect x="16" y="36" width="176" height="54" rx="9" fill="#151b23" stroke="#3d444d" stroke-width="1"/><text x="30" y="59" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f0f6fc" font-weight="600">snx-rs-gui</text><text x="30" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">menu bar · WebKit login</text>
-<rect x="352" y="36" width="206" height="54" rx="9" fill="#151b23" stroke="#e3b341" stroke-width="1.5"/><text x="366" y="59" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f0f6fc" font-weight="600">snx-rs daemon</text><text x="366" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">root · launchd · crash-safe</text>
-<path d="M200 63.0H344M206 58.0l-6 5l6 5M338 58.0l6 5l-6 5" fill="none" stroke="#9198a1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="272" y="54.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#f0f6fc" text-anchor="middle">command socket</text>
-<text x="272" y="82.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1" text-anchor="middle">peer-authenticated</text>
-<rect x="558" y="52.0" width="148" height="22" fill="#2b2411"/>
-<path d="M558 52.0H706M558 74.0H706" stroke="#e3b341" stroke-width="1.5"/>
-<rect x="572" y="59.0" width="12" height="8" rx="2" fill="#e3b341" opacity="0.35"/>
-<rect x="594" y="59.0" width="12" height="8" rx="2" fill="#e3b341" opacity="0.48"/>
-<rect x="616" y="59.0" width="12" height="8" rx="2" fill="#e3b341" opacity="0.61"/>
-<rect x="638" y="59.0" width="12" height="8" rx="2" fill="#e3b341" opacity="0.74"/>
-<rect x="660" y="59.0" width="12" height="8" rx="2" fill="#e3b341" opacity="0.87"/>
-<rect x="682" y="59.0" width="12" height="8" rx="2" fill="#e3b341" opacity="1.00"/>
-<text x="586" y="103.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#f0f6fc">utun, userspace ESP</text>
-<text x="586" y="119.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">over UDP or TCPT</text>
-<rect x="706" y="36" width="133" height="54" rx="9" fill="#151b23" stroke="#3d444d" stroke-width="1"/><text x="720" y="59" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#f0f6fc" font-weight="600">Check Point</text><text x="720" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">VPN gateway</text>
-<rect x="16" y="118" width="130" height="28" rx="14" fill="none" stroke="#3d444d"/>
-<text x="29" y="136.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#f0f6fc">PF_ROUTE</text>
-<text x="95.4" y="136.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">routes</text>
-<rect x="154.2" y="118" width="193" height="28" rx="14" fill="none" stroke="#3d444d"/>
-<text x="167.2" y="136.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#f0f6fc">SCDynamicStore</text>
-<text x="277.4" y="136.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">split DNS</text>
-<rect x="355.1" y="118" width="143" height="28" rx="14" fill="none" stroke="#3d444d"/>
-<text x="368.1" y="136.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#f0f6fc">Keychain</text>
-<text x="434.5" y="136.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">password</text>
-<path d="M455 90V104H81M81 104V118M251 104V118M426 104V118" fill="none" stroke="#3d444d" stroke-width="1.5" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="132" viewBox="0 0 840 132" role="img" aria-label="snx-rs on macOS: the menu-bar GUI talks to the root daemon over a command socket whose peer credentials are checked; the daemon carries ESP in userspace through a utun device to the Check Point gateway, using PF_ROUTE, SCDynamicStore, the Keychain and ioctl directly." font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#9198a1" stroke-width="1.1"/></pattern></defs>
+<rect x="1.0" y="14.0" width="122.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="62.0" y="35.4" font-size="12.5" fill="#e6edf3" text-anchor="middle">snx-rs-gui</text>
+<rect x="320.0" y="14.0" width="150.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<text xml:space="preserve" x="395.0" y="35.4" font-size="12.5" fill="#e6edf3" text-anchor="middle" font-weight="600">snx-rs daemon</text>
+<rect x="681.0" y="14.0" width="158.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="760.0" y="35.4" font-size="12.5" fill="#e6edf3" text-anchor="middle">Check Point gateway</text>
+<path d="M134 31.0H309" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M314 31.0l-7 -3.5v7z" fill="#e6edf3"/>
+<path d="M129 31.0l7 -3.5v7z" fill="#e6edf3"/>
+<text xml:space="preserve" x="221.5" y="24.0" font-size="11.5" fill="#e6edf3" text-anchor="middle">command socket</text>
+<rect x="471" y="25.0" width="204" height="12" fill="url(#h)"/>
+<path d="M471 25.0H675M471 37.0H675" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M681 31.0l-7 -3.5v7z" fill="#e6edf3"/>
+<text xml:space="preserve" x="573.0" y="19.0" font-size="11.5" fill="#e6edf3" text-anchor="middle">utun</text>
+<text xml:space="preserve" x="1.0" y="68.0" font-size="11" fill="#9198a1">menu bar app,</text>
+<text xml:space="preserve" x="1.0" y="82.5" font-size="11" fill="#9198a1">WebKit login</text>
+<text xml:space="preserve" x="132.0" y="68.0" font-size="11" fill="#9198a1">peer credentials checked:</text>
+<text xml:space="preserve" x="132.0" y="82.5" font-size="11" fill="#9198a1">root, console user, admins</text>
+<text xml:space="preserve" x="320.0" y="68.0" font-size="11" fill="#9198a1">root, under launchd.</text>
+<text xml:space="preserve" x="320.0" y="82.5" font-size="11" fill="#9198a1">after a crash it clears</text>
+<text xml:space="preserve" x="320.0" y="97.0" font-size="11" fill="#9198a1">stale DNS keys and routes</text>
+<text xml:space="preserve" x="500.0" y="68.0" font-size="11" fill="#9198a1">macOS has no kernel IPsec:</text>
+<text xml:space="preserve" x="500.0" y="82.5" font-size="11" fill="#9198a1">ESP runs in userspace,</text>
+<text xml:space="preserve" x="500.0" y="97.0" font-size="11" fill="#9198a1">over UDP or TCPT</text>
+<path d="M1 110H839" fill="none" stroke="#3d444d" stroke-width="1"/>
+<text xml:space="preserve" x="1.0" y="126.0" font-size="11" fill="#9198a1">native APIs, no external tools:  PF_ROUTE routes · SCDynamicStore split DNS · Keychain password · ioctl utun setup</text>
 </svg>

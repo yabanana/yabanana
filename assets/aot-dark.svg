@@ -1,22 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="124" viewBox="0 0 840 124" role="img" aria-label="One instruction through the compiler: x86-64 lea rax, rdi plus rsi becomes an LLVM add, then ARM64 add x0, x0, x1. No x86 interpreter, JIT or Rosetta at run time; 466 compiler and runtime tests; frames checked pixel-exact against a native build.">
-<rect x="1" y="1" width="250" height="78" rx="9" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<text x="15" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" fill="#9198a1" letter-spacing="1.4">X86-64 IN</text>
-<text xml:space="preserve" x="15" y="46" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" fill="#f0f6fc" font-weight="600">lea  rax, [rdi+rsi]</text>
-<text x="15" y="65" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9198a1">48 8d 04 37</text>
-<path d="M259 40.0h28m-6 -5l6 5l-6 5" fill="none" stroke="#9198a1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="295" y="1" width="250" height="78" rx="9" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
-<text x="309" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" fill="#9198a1" letter-spacing="1.4">LLVM IR</text>
-<text xml:space="preserve" x="309" y="46" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" fill="#f0f6fc" font-weight="600">%rax = add i64 %rdi, %rsi</text>
-<text x="309" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9198a1">semantics, ABI and effects explicit</text>
-<path d="M553 40.0h28m-6 -5l6 5l-6 5" fill="none" stroke="#9198a1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="589" y="1" width="250" height="78" rx="9" fill="#151b23" stroke="#e3b341" stroke-width="1.5"/>
-<text x="603" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" fill="#9198a1" letter-spacing="1.4">ARM64 OUT</text>
-<text xml:space="preserve" x="603" y="46" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" fill="#f0f6fc" font-weight="600">add  x0, x0, x1</text>
-<text x="603" y="65" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9198a1">8b 01 00 00</text>
-<path d="M3 107l4 4l8 -9" fill="none" stroke="#e3b341" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="23" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#f0f6fc">No x86 interpreter, JIT or Rosetta</text>
-<path d="M297 107l4 4l8 -9" fill="none" stroke="#e3b341" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="317" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#f0f6fc">466 compiler and runtime tests</text>
-<path d="M591 107l4 4l8 -9" fill="none" stroke="#e3b341" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="611" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#f0f6fc">Frames pixel-exact vs a native build</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="128" viewBox="0 0 840 128" role="img" aria-label="Ahead-of-time pipeline: x86-64 ELF, instruction semantics, LLVM IR, ARM64 code plus native providers, native binary. A function whose contract is not met fails the build; there is no runtime fallback. Example: lea rax, [rdi+rsi] becomes add i64 in LLVM IR and add x0, x0, x1 on ARM64." font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#9198a1" stroke-width="1.1"/></pattern></defs>
+<rect x="1.0" y="8.0" width="96.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="49.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle">x86-64 ELF</text>
+<path d="M102 25.0H125.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M130.0 25.0l-7 -3.5v7z" fill="#e6edf3"/>
+<rect x="134.0" y="8.0" width="176.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="222.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle">instruction semantics</text>
+<path d="M315.0 25.0H338.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M343.0 25.0l-7 -3.5v7z" fill="#e6edf3"/>
+<rect x="347.0" y="8.0" width="74.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="384.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle">LLVM IR</text>
+<path d="M426.0 25.0H449.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M454.0 25.0l-7 -3.5v7z" fill="#e6edf3"/>
+<rect x="458.0" y="8.0" width="226.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<text xml:space="preserve" x="571.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle">ARM64 code + native providers</text>
+<path d="M689.0 25.0H712.0" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M717.0 25.0l-7 -3.5v7z" fill="#e6edf3"/>
+<rect x="721.0" y="8.0" width="118.0" height="34.0" fill="none" stroke="#e6edf3" stroke-width="2"/>
+<text xml:space="preserve" x="780.0" y="29.2" font-size="12" fill="#e6edf3" text-anchor="middle" font-weight="600">native binary</text>
+<text xml:space="preserve" x="1.0" y="62.0" font-size="11.5" fill="#e6edf3">lea rax,[rdi+rsi]</text>
+<text xml:space="preserve" x="384.0" y="62.0" font-size="11.5" fill="#e6edf3" text-anchor="middle">%rax = add i64 %rdi, %rsi</text>
+<text xml:space="preserve" x="599.0" y="62.0" font-size="11.5" fill="#e6edf3" text-anchor="middle">add x0, x0, x1</text>
+<text xml:space="preserve" x="721.0" y="62.0" font-size="11" fill="#9198a1">no interpreter,</text>
+<text xml:space="preserve" x="721.0" y="76.5" font-size="11" fill="#9198a1">no JIT, no Rosetta</text>
+<path d="M174.0 42V114H194.0" fill="none" stroke="#e6edf3" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M200.0 114l-7 -3.5v7z" fill="#e6edf3"/>
+<text xml:space="preserve" x="208.0" y="118.0" font-size="11" fill="#9198a1">contract not met (input hash, ABI, memory effects): the build fails, no runtime fallback</text>
 </svg>
