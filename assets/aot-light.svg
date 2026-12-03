@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="124" viewBox="0 0 840 124" role="img" aria-label="One instruction through the compiler: x86-64 lea rax, rdi plus rsi becomes an LLVM add, then ARM64 add x0, x0, x1. No x86 interpreter, JIT or Rosetta at run time; 466 compiler and runtime tests; frames checked pixel-exact against a native build.">
+<rect x="1" y="1" width="250" height="78" rx="9" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<text x="15" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" fill="#59636e" letter-spacing="1.4">X86-64 IN</text>
+<text xml:space="preserve" x="15" y="46" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" fill="#1f2328" font-weight="600">lea  rax, [rdi+rsi]</text>
+<text x="15" y="65" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636e">48 8d 04 37</text>
+<path d="M259 40.0h28m-6 -5l6 5l-6 5" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="295" y="1" width="250" height="78" rx="9" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<text x="309" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" fill="#59636e" letter-spacing="1.4">LLVM IR</text>
+<text xml:space="preserve" x="309" y="46" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" fill="#1f2328" font-weight="600">%rax = add i64 %rdi, %rsi</text>
+<text x="309" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636e">semantics, ABI and effects explicit</text>
+<path d="M553 40.0h28m-6 -5l6 5l-6 5" fill="none" stroke="#59636e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="589" y="1" width="250" height="78" rx="9" fill="#f6f8fa" stroke="#9a6700" stroke-width="1.5"/>
+<text x="603" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" fill="#59636e" letter-spacing="1.4">ARM64 OUT</text>
+<text xml:space="preserve" x="603" y="46" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" fill="#1f2328" font-weight="600">add  x0, x0, x1</text>
+<text x="603" y="65" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#59636e">8b 01 00 00</text>
+<path d="M3 107l4 4l8 -9" fill="none" stroke="#9a6700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">No x86 interpreter, JIT or Rosetta</text>
+<path d="M297 107l4 4l8 -9" fill="none" stroke="#9a6700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="317" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">466 compiler and runtime tests</text>
+<path d="M591 107l4 4l8 -9" fill="none" stroke="#9a6700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="611" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#1f2328">Frames pixel-exact vs a native build</text>
+</svg>
