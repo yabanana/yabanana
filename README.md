@@ -1,6 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/banner-dark.svg" />
+  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/banner-light.svg" alt="Daniele Giovane, systems and backend developer. C, C++, Rust, Go." width="100%" />
+</picture>
+
 **I like the layer underneath:** which instructions run, who owns the memory, where the time goes.
 
-I'm Daniele, a systems and backend developer in Italy. I port software to platforms it wasn't written for, write compilers and renderers, and build backends that have to keep running. Mostly **C, C++, Rust and Go**.
+I'm Daniele, a systems and backend developer in Italy. I port software to platforms it wasn't written for, write compilers and renderers, and build backends that have to keep running.
 
 ## snx-rs: a VPN client, ported to macOS
 
