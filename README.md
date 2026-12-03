@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/banner-layers-anim-dark.svg" />
-  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/banner-layers-anim-light.svg" alt="Daniele Giovane, systems and backend developer. C, C++, Rust, Go." width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/banner-depth-anim-dark.svg" />
+  <img src="https://raw.githubusercontent.com/yabanana/yabanana/main/assets/banner-depth-anim-light.svg" alt="Daniele Giovane, systems and backend developer. C, C++, Rust, Go." width="100%" />
 </picture>
 
 **I like the layer underneath:** which instructions run, who owns the memory, where the time goes.

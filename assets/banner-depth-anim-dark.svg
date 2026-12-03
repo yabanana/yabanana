@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="86" viewBox="0 0 840 86" role="img" aria-label="Daniele Giovane, systems and backend developer. The layers of the stack going down, from services to compilers and runtimes, kernel and network, GPU and parallel compute, each with the question asked there: how data moves, how instructions execute, how memory is shared, where the time goes." font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#9198a1" stroke-width="1.1"/></pattern><style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}.wave{transform-origin:29px 32px;animation:wave 3.6s ease-in-out infinite}@keyframes wave{0%,50%,100%{transform:rotate(0deg)}60%{transform:rotate(-20deg)}70%{transform:rotate(10deg)}80%{transform:rotate(-20deg)}90%{transform:rotate(8deg)}}.dive{animation:dive 7s ease-in-out infinite}@keyframes dive{0%,16%{transform:translateY(0)}24%,40%{transform:translateY(19px)}48%,64%{transform:translateY(38px)}72%,92%{transform:translateY(57px)}100%{transform:translateY(0)}}</style></defs>
+<path d="M17 52V72H12M25 52V72H30" fill="none" stroke="#2da44e" stroke-width="2.2"/>
+<path d="M13 32L6 46" fill="none" stroke="#388bfd" stroke-width="2.2"/>
+<path class="wave" d="M29 32L38 19" fill="none" stroke="#388bfd" stroke-width="2.2"/>
+<rect x="13" y="30" width="16" height="22" fill="#388bfd" fill-opacity=".45" stroke="#388bfd" stroke-width="2"/>
+<circle cx="21" cy="19" r="7.5" fill="#d29922" fill-opacity=".45" stroke="#d29922" stroke-width="2"/>
+<text xml:space="preserve" x="50.0" y="38.0" font-size="26" fill="#e6edf3" font-weight="600">Daniele Giovane</text>
+<text xml:space="preserve" x="51.0" y="62.0" font-size="12.5" fill="#9198a1">systems and backend developer · C, C++, Rust, Go</text>
+<path d="M622 7V79" fill="none" stroke="#e6edf3" stroke-width="1.2"/>
+<path d="M622 85l-3.5 -7h7z" fill="#e6edf3"/>
+<circle cx="622" cy="13" r="3.2" fill="#e6edf3"/>
+<text xml:space="preserve" x="609.0" y="17.0" font-size="11" fill="#e6edf3" text-anchor="end">services</text>
+<text xml:space="preserve" x="635.0" y="17.0" font-size="11" fill="#9198a1">how data moves</text>
+<circle cx="622" cy="32" r="3.2" fill="#e6edf3"/>
+<text xml:space="preserve" x="609.0" y="36.0" font-size="11" fill="#e6edf3" text-anchor="end">compilers · runtimes</text>
+<text xml:space="preserve" x="635.0" y="36.0" font-size="11" fill="#9198a1">how instructions execute</text>
+<circle cx="622" cy="51" r="3.2" fill="#e6edf3"/>
+<text xml:space="preserve" x="609.0" y="55.0" font-size="11" fill="#e6edf3" text-anchor="end">kernel · network</text>
+<text xml:space="preserve" x="635.0" y="55.0" font-size="11" fill="#9198a1">how memory is shared</text>
+<circle cx="622" cy="70" r="3.2" fill="#e6edf3"/>
+<text xml:space="preserve" x="609.0" y="74.0" font-size="11" fill="#e6edf3" text-anchor="end">GPU · parallel compute</text>
+<text xml:space="preserve" x="635.0" y="74.0" font-size="11" fill="#9198a1">where the time goes</text>
+<circle class="dive" cx="622" cy="13" r="6.5" fill="none" stroke="#e6edf3" stroke-width="1.6"/>
+</svg>
